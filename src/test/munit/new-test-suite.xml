@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="new-test-suite.xml" />
+	<munit:test name="new-test-suite-Final-project-POSTTest" doc:id="b21bd96a-85f9-46d3-bb9c-ec4fc2bfc4bc" description="Test">
+		<munit:behavior >
+			<munit-tools:spy doc:name="Spy" doc:id="63aa2b44-4b0a-4228-8ac9-523bfe77bcaf" processor="ee:transform">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Transform Message" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:before-call >
+					<munit-tools:assert doc:name="Assert expression" doc:id="11a898c5-9efd-45d4-bc18-56ab15f98a3f" />
+				</munit-tools:before-call>
+				<munit-tools:after-call >
+					<munit-tools:assert doc:name="Assert expression" doc:id="1e618813-0f2d-4129-83c1-9cbcfd8e0b33" />
+				</munit-tools:after-call>
+			</munit-tools:spy>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to Final-project-POST" doc:id="a8d94787-1eff-430d-9bfb-8502907ed5dc" name="Final-project-POST"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert expression" doc:id="5dede0fd-d463-4543-bdc0-a324f1a1de08" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="new-test-suite-Final-project-Get(id)Test" doc:id="b367b021-0c6c-4d2f-b273-05f46507d541" description="Test">
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to Final-project-Get(id)" doc:id="487a4235-4f23-4042-8f1f-c26d9a93f7b8" name="Final-project-Get(id)"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert expression" doc:id="59e02264-5e5c-45c3-b6dd-fe2336de4389" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="new-test-suite-Final-project-GET-allTest" doc:id="b87b05b1-d3f3-4280-ab40-da2e5aedc18c" description="Test">
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to Final-project-GET-all" doc:id="108960e8-90a7-4fa5-9ef6-8ed44c021afc" name="Final-project-GET-all"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert expression" doc:id="cc7aaddb-7988-4937-9ad2-4dddbc2379cd" />
+		</munit:validation>
+	</munit:test>
+	<munit:test name="new-test-suite-Final-project-PUTTest" doc:id="e44f5f4f-4b75-4a94-ba5d-4c38c986cdfc" description="Test">
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="86aa5b72-a696-4b68-8ed8-4ce110ae7e6b" >
+				<munit:attributes value="#[{&#10;            uriParams: {&#10;                noteId: '101'&#10;            }&#10;        }]" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to Final-project-PUT" doc:id="1e6b59b8-a2bb-4f8e-a9b2-3fbc4925fd82" name="Final-project-PUT"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:verify-call doc:name="Verify call" doc:id="29e2ae31-2f50-4ac3-a5bf-9697dfbf9227" processor="db:update" atLeast="5">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="Update" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="7ac28ace-a857-471b-8fc6-c5fed4931a75" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="Database_Config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+			<munit-tools:assert doc:name="Assert expression" doc:id="2713d7d0-1042-45c3-b39b-a15bdedd9d7e" />
+		</munit:validation>
+	</munit:test>
+
+
+</mule>
